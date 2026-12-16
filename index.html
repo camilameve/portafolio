@@ -677,12 +677,17 @@ function pick(i){
   slides.forEach((s,k)=>s.classList.toggle('on',k===i));
   panel.style.background=slides[i].dataset.bg; go.setAttribute('href',slides[i].dataset.go);
 }
+function navTo(hash){
+  if(location.hash===hash) return;
+  history.pushState(null,'',hash);
+  route();
+}
 cards.forEach((c,i)=>{
   c.addEventListener('mouseenter',()=>{ if(matchMedia('(hover:hover)').matches) pick(i); });
   c.addEventListener('focus',()=>pick(i));
-  c.addEventListener('click',()=>{ if(c.classList.contains('on')) location.hash=c.dataset.go; else pick(i); });
+  c.addEventListener('click',()=>{ if(c.classList.contains('on')) navTo(c.dataset.go); else pick(i); });
 });
-slides.forEach(s=>s.addEventListener('click',()=>location.hash=s.dataset.go));
+slides.forEach(s=>s.addEventListener('click',()=>navTo(s.dataset.go)));
 slides.forEach(s=>s.style.cursor='pointer');
 let auto=setInterval(()=>{ if(current==='home'&&!panel.matches(':hover')&&!$('.stack:hover')){ pick((cards.findIndex(c=>c.classList.contains('on'))+1)%cards.length); } },5200);
 
